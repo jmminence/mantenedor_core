@@ -1,0 +1,21 @@
+# Python / venv
+venv/
+mantenedor_core/venv/
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+
+# Django
+db.sqlite3
+/staticfiles/
+/media/
+
+# Entornos y configuración local
+.env
+*.log
+
+# IDEs
+.vscode/
+.idea/
+*.code-workspace

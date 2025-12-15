@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle calificación {{ calificacion.id }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Calificación #{{ calificacion.id }}</h2>
+    <a href="{% url 'factores:lista_calificaciones' %}" class="btn btn-secondary">Volver a la lista</a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Resumen</h5>
+        <p class="mb-1"><strong>Corredor:</strong> {{ calificacion.corredor.nombre }}</p>
+        <p class="mb-1"><strong>Archivo:</strong> {{ calificacion.nombre_archivo }} ({{ calificacion.formato_archivo }})</p>
+        <p class="mb-1"><strong>Tamaño:</strong> {{ calificacion.tamano_archivo }} bytes</p>
+        <p class="mb-1"><strong>Suma de factores:</strong> {{ calificacion.suma_factores }}</p>
+        <p class="mb-1"><strong>Estado:</strong> {{ calificacion.get_estado_display }}</p>
+        <p class="mb-0"><strong>Fecha carga:</strong> {{ calificacion.fecha_carga }}</p>
+        {% if calificacion.observaciones %}
+            <p class="mt-2"><strong>Observaciones:</strong> {{ calificacion.observaciones }}</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <h4>Factores tributarios</h4>
+        <table class="table table-sm table-striped">
+            <thead>
+                <tr>
+                    <th>Posición</th>
+                    <th>Valor</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for f in factores %}
+                    <tr>
+                        <td>{{ f.posicion }}</td>
+                        <td>{{ f.valor }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="2" class="text-muted text-center">Sin factores registrados.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="col-md-6">
+        <h4>Errores de validación</h4>
+        <table class="table table-sm table-striped">
+            <thead>
+                <tr>
+                    <th>Fila</th>
+                    <th>Mensaje</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for e in errores %}
+                    <tr>
+                        <td>{{ e.fila }}</td>
+                        <td>{{ e.mensaje }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="2" class="text-muted text-center">Sin errores de validación.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+

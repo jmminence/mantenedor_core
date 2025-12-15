@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - Mantenedor CORE{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 col-md-8">
+        <h1 class="mb-3">Mantenedor de Calificación Tributaria CORE</h1>
+        <p class="lead">
+            Sistema para gestionar factores tributarios con precisión de 8 decimales,
+            manteniendo trazabilidad por corredor y registro de auditoría.
+        </p>
+    </div>
+</div>
+
+{% if user.is_authenticated %}
+    <div class="row mt-4">
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Calificaciones</h5>
+                    <p class="card-text">Revisa las calificaciones tributarias ya cargadas.</p>
+                    <a href="{% url 'factores:lista_calificaciones' %}" class="btn btn-primary">Ver calificaciones</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Nueva carga masiva</h5>
+                    <p class="card-text">Sube un archivo CSV de factores tributarios.</p>
+                    <a href="{% url 'factores:carga_masiva' %}" class="btn btn-success">Ir a carga masiva</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="alert alert-info mt-4">
+        Inicia sesión para acceder a las calificaciones y a la carga masiva de factores.
+    </div>
+{% endif %}
+{% endblock %}
+
+
