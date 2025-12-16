@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}Configuración del Sistema{% endblock %}
+
+{% block content %}
+<div class="mb-4 text-center">
+    <h1 class="h3 mb-1">Configuración del Sistema</h1>
+    <p class="text-muted mb-0">Gestión de roles y reglas de validación</p>
+</div>
+
+<div class="row g-4">
+    <!-- Gestión de Roles -->
+    <div class="col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h2 class="h5 mb-0">Gestión de Roles</h2>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="table-responsive mb-3">
+                        <table class="table align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Rol Actual</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for usuario in usuarios_lista %}
+                                    <tr>
+                                        <td>{{ usuario.username }}</td>
+                                        <td>
+                                            {{ usuario.get_rol_display|default:"-" }}
+                                        </td>
+                                        <td style="max-width: 220px;">
+                                            <select
+                                                name="rol_{{ usuario.id }}"
+                                                class="form-select form-select-sm"
+                                            >
+                                                {% for value, label in roles_choices %}
+                                                    <option value="{{ value }}" {% if usuario.rol == value %}selected{% endif %}>
+                                                        {{ label }}
+                                                    </option>
+                                                {% endfor %}
+                                            </select>
+                                        </td>
+                                    </tr>
+                                {% empty %}
+                                    <tr>
+                                        <td colspan="3" class="text-center text-muted">
+                                            No hay usuarios registrados.
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a href="{% url 'usuarios:crear_usuario' %}" class="btn btn-outline-secondary">
+                            Crear nuevo usuario
+                        </a>
+                        <button type="submit" name="guardar_roles" class="btn btn-success">
+                            Guardar Cambios
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reglas de Validación -->
+    <div class="col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h2 class="h5 mb-0">Reglas de Validación</h2>
+            </div>
+            <div class="card-body">
+                <form method="post" class="mb-0">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="id_limite" class="form-label">Límite de suma de factores:</label>
+                        <input
+                            type="text"
+                            id="id_limite"
+                            name="limite_suma_factores"
+                            class="form-control"
+                            value="{{ config.limite_suma_factores|default:'1.00000000' }}"
+                        >
+                        <small class="text-muted">
+                            Valor máximo permitido para la suma de factores (8 decimales).
+                        </small>
+                    </div>
+                    <button type="submit" name="actualizar_limite" class="btn btn-primary">
+                        Actualizar Límite
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

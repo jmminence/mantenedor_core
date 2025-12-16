@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from django.conf import settings
 from django.db import models
 
@@ -121,3 +123,38 @@ class ErrorValidacion(models.Model):
 
     def __str__(self) -> str:
         return f"Error en calificación {self.calificacion_id}: {self.mensaje[:50]}"
+
+
+class ConfiguracionValidacion(models.Model):
+    """
+    Configuración global de validación de factores.
+
+    Por ahora solo manejamos el límite máximo permitido para la suma de
+    factores, pero se puede extender en el futuro.
+    """
+
+    limite_suma_factores = models.DecimalField(
+        max_digits=18,
+        decimal_places=8,
+        default=Decimal("1.00000000"),
+        help_text="Límite máximo permitido para la suma de factores.",
+    )
+    fecha_actualizacion = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = "configuracion_validacion"
+
+    def __str__(self) -> str:
+        return f"Configuración validación (límite={self.limite_suma_factores})"
+
+    @classmethod
+    def get_config(cls) -> "ConfiguracionValidacion":
+        """
+        Devuelve la configuración única del sistema, creándola si no existe.
+        """
+
+        obj, _ = cls.objects.get_or_create(
+            pk=1,
+            defaults={"limite_suma_factores": Decimal("1.00000000")},
+        )
+        return obj

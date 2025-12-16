@@ -3,21 +3,110 @@
 {% block title %}Carga masiva de factores{% endblock %}
 
 {% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="mb-3">Carga masiva de factores tributarios</h2>
+        <p class="text-muted mb-1">
+            Puedes ingresar manualmente los factores para generar una calificación o,
+            si lo prefieres, subir un archivo CSV como antes.
+        </p>
+    </div>
+</div>
+
+<!-- Sección de entrada manual similar al diseño de referencia -->
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form method="post" class="mb-3">
+            {% csrf_token %}
+            <div class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label">ID Corredor</label>
+                    <input type="text" class="form-control" value="{{ id_corredor }}" readonly>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Nombre del Archivo</label>
+                    <input
+                        type="text"
+                        name="nombre_archivo"
+                        class="form-control"
+                        placeholder="archivo.xlsx"
+                        value="{{ nombre_archivo_manual|default:'' }}"
+                    >
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Factores</label>
+                    <input
+                        type="text"
+                        name="factores_texto"
+                        class="form-control"
+                        placeholder="0.60, 0.50"
+                        value="{{ factores_texto|default:'' }}"
+                    >
+                </div>
+            </div>
+
+            <div class="row g-3 mt-3">
+                <div class="col-md-6 d-grid">
+                    <button type="submit" name="accion" value="vista_previa" class="btn btn-secondary">
+                        Generar Vista Previa
+                    </button>
+                </div>
+                <div class="col-md-6 d-grid">
+                    <button type="submit" name="accion" value="carga_masiva_texto" class="btn btn-primary">
+                        Enviar Carga Masiva
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        {% if vista_previa %}
+            <h3 class="h5 mt-4 mb-3">Vista previa de factores</h3>
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 60px;">#</th>
+                            <th>Factor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for valor in vista_previa %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ valor }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% if suma_factores_preview is not None %}
+                <p class="mt-3">
+                    <strong>Suma de factores:</strong> {{ suma_factores_preview }}
+                </p>
+            {% endif %}
+        {% endif %}
+    </div>
+</div>
+
+<!-- Sección original de carga de archivo CSV -->
 <div class="row">
     <div class="col-md-8">
-        <h2>Carga masiva de factores tributarios</h2>
-        <p class="text-muted">
-            Sube un archivo CSV con las columnas <code>posicion</code> y <code>valor</code>.
-            La suma de los valores no debe exceder <strong>1.00000000</strong>.
-        </p>
-        <form method="post" enctype="multipart/form-data" class="mt-3">
-            {% csrf_token %}
-            <div class="mb-3">
-                <label for="id_archivo" class="form-label">Archivo CSV</label>
-                <input type="file" name="archivo" id="id_archivo" class="form-control" required>
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="h5">Subir archivo CSV</h3>
+                <p class="text-muted">
+                    Sube un archivo CSV con las columnas <code>posicion</code> y <code>valor</code>.
+                </p>
+                <form method="post" enctype="multipart/form-data" class="mt-3">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="id_archivo" class="form-label">Archivo CSV</label>
+                        <input type="file" name="archivo" id="id_archivo" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-outline-primary">Procesar archivo</button>
+                </form>
             </div>
-            <button type="submit" class="btn btn-primary">Procesar archivo</button>
-        </form>
+        </div>
     </div>
 </div>
 {% endblock %}

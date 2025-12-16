@@ -1,9 +1,9 @@
 from django.urls import path
 
-app_name = 'auditoria'
+from . import views
+
+app_name = "auditoria"
 
 urlpatterns = [
-    # Aquí irán las URLs para consulta de logs de auditoría.
+    path("", views.lista_logs, name="lista_logs"),
 ]
-
-

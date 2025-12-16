@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Validar Precisión{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center">
+    <div class="card shadow-sm w-100" style="max-width: 900px;">
+        <div class="card-body p-4 p-md-5">
+            <h1 class="h3 mb-4 text-center">Validar Precisión</h1>
+
+            <form method="post" class="mb-4">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="id_factores" class="form-label">Factores (separados por coma)</label>
+                    <input
+                        type="text"
+                        name="factores"
+                        id="id_factores"
+                        class="form-control"
+                        placeholder="0.20, 0.30, 0.50"
+                        value="{{ factores_texto }}"
+                    >
+                    <small class="text-muted">Ejemplo: 0.20, 0.30, 0.50</small>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">
+                    Validar
+                </button>
+            </form>
+
+            {% if suma_factores is not None %}
+                <div class="alert {% if es_valido %}alert-success{% else %}alert-danger{% endif %}">
+                    {{ mensaje_resultado }}
+                </div>
+                <p class="mb-0">
+                    <strong>Resultado técnico:</strong>
+                    {% if es_valido %}Válido{% else %}Inválido{% endif %}
+                    {% if suma_factores is not None %} (suma = {{ suma_factores }}){% endif %}
+                </p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

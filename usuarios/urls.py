@@ -14,6 +14,11 @@ urlpatterns = [
         name="login",
     ),
     path("logout/", views.logout_view, name="logout"),
+    path(
+        "configuracion/",
+        views.configuracion_sistema,
+        name="configuracion_sistema",
+    ),
     path("configuracion/usuarios/nuevo/", views.crear_usuario, name="crear_usuario"),
 ]
 

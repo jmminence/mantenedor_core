@@ -1,15 +1,20 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    {% load static %}
     <meta charset="UTF-8">
     <title>{% block title %}Mantenedor CORE{% endblock %}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/jpeg" href="{% static 'img/nuam_logo.jpg' %}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 </head>
 <body class="bg-light">
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
         <div class="container-fluid">
-            <a class="navbar-brand" href="{% url 'home' %}">Mantenedor CORE</a>
+        <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}">
+            <img src="{% static 'img/nuam_logo.jpg' %}" alt="Nuam Exchange" height="28" class="me-2">
+            <span>Mantenedor Tributario</span>
+        </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCore"
                     aria-controls="navbarCore" aria-expanded="false" aria-label="Toggle navigation">
@@ -23,14 +28,17 @@
                     </li>
                     {% if user.is_authenticated %}
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'factores:lista_calificaciones' %}">Calificaciones</a>
+                            <a class="nav-link" href="{% url 'factores:carga_masiva' %}">Carga Masiva</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'factores:carga_masiva' %}">Carga masiva</a>
+                            <a class="nav-link" href="{% url 'factores:validar_precision' %}">Validar Precisión</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'auditoria:lista_logs' %}">Auditoría</a>
                         </li>
                         {% if user.is_staff or user.rol == 'ADMIN' %}
                             <li class="nav-item">
-                                <a class="nav-link" href="{% url 'usuarios:crear_usuario' %}">Configuración</a>
+                                <a class="nav-link" href="{% url 'usuarios:configuracion_sistema' %}">Configuración</a>
                             </li>
                         {% endif %}
                     {% endif %}
